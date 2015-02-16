@@ -41,7 +41,7 @@ $ git add -A
 
 ```
 $ git commit -m “blahblahblah”
-$ git push origin yourbranchname
+$ git push -u origin yourbranchname
 ```
 ### Creating a Pull Request
 
