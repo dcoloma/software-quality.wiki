@@ -13,9 +13,7 @@ $ git commit -m "commit message"
 <pre>
 $ git rebase -i upstream/master
 </pre>
-
 This will open a text editor in which you can select some commits to be squashed (into another one)
-
 5. Push the changes so that the PR is updated
 <pre>
 $ git push -f
