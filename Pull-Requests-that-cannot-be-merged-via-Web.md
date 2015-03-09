@@ -11,7 +11,7 @@ $ git merge upstream/gh-pages
 </pre>
 Merge upstream master into your development branch:
 <pre>
-$ git checkout <your-development-branch>
+$ git checkout your-development-branch
 $ git merge gh-pages
 </pre>
 This last command will lead to conflicts...
