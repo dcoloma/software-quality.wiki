@@ -6,13 +6,13 @@ $ git fetch upstream
 </pre>
 Merge it into your master branch:
 <pre>
-$ git checkout master
-$ git merge upstream/master
+$ git checkout gh-pages
+$ git merge upstream/gh-pages
 </pre>
 Merge upstream master into your development branch:
 <pre>
 $ git checkout <your-development-branch>
-$ git merge master
+$ git merge gh-pages
 </pre>
 This last command will lead to conflicts...
 
