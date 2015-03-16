@@ -14,6 +14,16 @@ $ git clone https://github.com/youraccount/tvshows
 
 This will create a folder named _"tvshows"_ in your current working directory. Move to that folder:
 
+This is the workflow that is typical to contribute to the upstream repository.
+
+A pull request is a way to tell others (e.g. The owner of the upstream) you have done some changes you would like to be merged in another repository.
+
+The process for doing so is:
+
+1/ create a working branch for your changes in your local clone.
+
+2/ implement your changes and send that branch to your origin (the place in github you cloned - the fork you created in github)
+
 <pre>
 $ cd tvshows
 </pre>
@@ -56,4 +66,27 @@ git remote -v
 
 _NOTE: you could have as many remotes as you want, for instance you could have a remote for the repository of a colleague you work clase with._
 
+## Contributing to the upstream
 
+There is a typical workflow that is used to make contributions to the upstream repository that consists in using Pull Requests.
+
+A pull request is a way to tell others (e.g. The owner of the upstream) you have done some changes you would like to be merged in another repository.
+
+The process for doing so is:
+
+0. Ensure your repository is in-sync with upstream
+1. Create a working branch for your changes in your local clone.
+2. Implement your changes and send that branch to your origin (the place in github you cloned - the fork you created in github)
+3. from the GitHub origin create a pull request to the upstream.
+
+### Ensure your repository is in-sync with upstream
+
+Before creating your working branch, you need to ensure it has the latest changes done in the upstream. Firstly we need to download the content of the upstream.
+
+<pre>
+$ git fetch upstream
+</pre>
+
+This downloads the content of the upstream. This command does affect your files as it is downloads the content to a hidden folder. As described in git documentation:
+
+> The names of refs that are fetched, together with the object names they point at, are written to .git/FETCH_HEAD. This information may be used by scripts or other git commands.
