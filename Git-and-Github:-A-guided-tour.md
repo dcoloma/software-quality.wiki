@@ -232,11 +232,11 @@ $ git push -f
 
 ## Addressing Conflicts
 
-Imagine the owner of the upstream repo want to merge your changes, but it's not possible because some other changes have been applied to his repo that conflicts with yours. In that case, GitHub does not let you merge the PR automaticaly and some actions are required via the command line tool. In that case you need to follow these steps:
+Imagine the owner of the upstream repo want to merge your changes, but it's not possible because some other changes have been applied to his repo that conflicts with yours (for instance, he has replaced all the content in the us-shows.txt file with a new show Sylicon Valley). In that case, GitHub does not let you merge the PR automaticaly and some actions are required via the command line tool. In that case you need to follow these steps:
 
 1. Download the latest from upstream
 
-<pre
+<pre>
 $ git fetch upstream
 </pre>
 
@@ -253,22 +253,74 @@ $ git checkout breaking-bad
 $ git merge master
 </pre>
 
-This last command will lead to conflicts as master upstream branch was conflicting with your Pull Request.
+This last command will lead to conflicts as master upstream branch was conflicting with your Pull Request as the file us-shows.txt has conflicts. If we open it we will see it shows the conflicts:
 
-
+<pre>
+  1 <<<<<<< HEAD
+  2 Halt and Catch Fire
+  3 breaking bad
+  4 Los Sopranos
+  5 =======
+  6 Sylicon Valley
+  7 >>>>>>> master
+</pre>
 
 In this case there are different ways to solve the conflicts
 
-    Via the git mergetool
+1. Via the git mergetool
 
-    $ git mergetool
+<pre>
+$ git mergetool
+</pre>
 
-    By solving the conflicts manually and telling git they are solved and using git add later on
+2. By solving the conflicts manually and telling git they are solved.
+
+Let's fix the conflicts and leave the file as:
+
+<pre>
+1 Sylicon Valley
+2 breaking bad
+3 The Sopranos
+</pre>
+
+Even after doing these changes, Git still believes there are conflicts unsolved:
+
+<pre>
+$ git status
+On branch breaking-bad
+Your branch is up-to-date with 'origin/breaking-bad'.
+You have unmerged paths.
+
+Unmerged paths:
+	both modified:   us-shows.txt
+
+no changes added to commit
+</pre>
+
+We need to execute git add to let Git we have solved the conflict:
+
+<pre>
+$ git add us-shows.txt 
+</pre>
+
+Git status now realizes the conflict is solved:
+
+<pre>
+$ git status 
+On branch breaking-bad
+Your branch is up-to-date with 'origin/breaking-bad'.
+All conflicts fixed but you are still merging.
+
+Changes to be committed:
+	modified:   us-shows.txt
+</pre>
 
 The last thing is just commiting and pushing:
 
-$ git commit -m "a meaningful commit message for the conflict solving"
+<pre>
+$ git commit -m "Solved conflicts after sylicon valley was added"
+Recorded resolution for 'us-shows.txt'.
+[breaking-bad 7de4cb5] Solved conflict
 $ git push origin 
-
-
+</pre>
 
