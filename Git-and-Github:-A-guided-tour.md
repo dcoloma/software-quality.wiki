@@ -90,3 +90,34 @@ $ git fetch upstream
 This downloads the content of the upstream. This command does affect your files as it is downloads the content to a hidden folder. As described in git documentation:
 
 > The names of refs that are fetched, together with the object names they point at, are written to .git/FETCH_HEAD. This information may be used by scripts or other git commands.
+
+Now, it's to merge the content of upstream into our local branch:
+
+<pre>
+$ git merge upstream/master
+</pre>
+
+After this, the master branch of your local working copy will be in sync with the upstream master repository.
+
+### Create your development branch
+
+Once we are totally updated we need to create a local branch to implement our changes.
+
+<pre>
+$ git checkout -b breaking-bad
+</pre>
+
+Where "breaking-bad" is the arbitrary name assigned to the branch. 
+
+### Updating your GH Repo
+
+You can now modify the file(s) you wan to. For instance let's add breaking bad to file us-shows.txt.
+
+<pre>
+$ echo "breaking bad" >> us-shows.txt
+</pre>
+
+Once you have done with all the changes you need to add the file to the stage environment, that is the place where all the changes are staged before sending them to the repository.
+
+But before doing it let's play with a couple of useful git commands.
+
