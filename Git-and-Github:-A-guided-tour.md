@@ -121,3 +121,85 @@ Once you have done with all the changes you need to add the file to the stage en
 
 But before doing it let's play with a couple of useful git commands.
 
+_git status_ is useful to check the status of your changes (whether there are changes and whether they are staged or not).
+
+In our case:
+
+<pre> 
+$ git status 
+On branch breaking-bad
+Changes not staged for commit:
+	modified:   us-shows.txt
+
+no changes added to commit
+</pre>
+
+is telling us that the file us-shows.txt has some changes but they are not in the "stage" environment.
+
+Another useful command is _git diff_ that shows the differences between the changes you made and the staging area. In other words, the differences that you could tell Git to further add to the index but you still haven’t. You can stage these changes by using git-add. 
+
+<pre>
+git diff 
+diff --git i/us-shows.txt w/us-shows.txt
+index 816a214..5d5b240 100644
+--- i/us-shows.txt
++++ w/us-shows.txt
+@@ -1 +1,2 @@
+ Halt and Catch Fire
++breaking bad
+</pre>
+
+Now it's time to add the file to the staging environment. This is done with the $ git add command. You can do it with:
+
+<pre>
+$ git add us-shows.txt
+</pre>
+
+Now, before commiting the changes, let's have a look at the results of the status and diff commands after invoking git add:
+
+<pre>
+$ git status
+On branch breaking-bad
+Changes to be committed:
+modified: us-shows.txt
+</pre>
+
+git status is telling us that the file us-shows.txt contains changes that have been staged but not committed yet.
+
+<pre>
+$ git diff
+$
+</pre>
+
+As all our changes are now in the staging area, the output of git diff is empty. However, we can set an option (--cached) in the git diff command to look for differences not between your working tree and the staging environment but between the staging environment and the latest commit:
+
+<pre>
+$ git diff --cached
+diff --git c/us-shows.txt i/us-shows.txt
+index 816a214..5d5b240 100644
+--- c/us-shows.txt
++++ i/us-shows.txt
+@@ -1 +1,2 @@
+Halt and Catch Fire
++breaking bad
+</pre>
+
+Now, it's time to commit the changes so they are added to the repository from the staging environment. After doing this it adds your changes to the history of your repository and assigns a commit name (hash) to it.
+
+<pre>
+$ git commit -m “Added Breaking Bad”
+</pre>
+
+The last thing you want to do is sending these changes to the origin GitHub repo. y
+
+<pre>
+$ git push -u origin breaking-bad
+</pre>
+
+By this command you push your changes to the origin remote and as the -u option is specified, the local branch will track the changes in the remote one. 
+
+### Creating the Pull Request
+
+In your browser, go to your remote. Close to your branch indicator, there is a green button that allows you to "Compare, review and create pull request". Following the instructions is quite simple to send a Pull Request from your origin breaking-bad branch to the upstream master branch.
+
+Once you have created the Pull Request you depend on the owner of the upstream branch to be merged.
