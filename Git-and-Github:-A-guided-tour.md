@@ -14,16 +14,6 @@ $ git clone https://github.com/youraccount/tvshows
 
 This will create a folder named _"tvshows"_ in your current working directory. Move to that folder:
 
-This is the workflow that is typical to contribute to the upstream repository.
-
-A pull request is a way to tell others (e.g. The owner of the upstream) you have done some changes you would like to be merged in another repository.
-
-The process for doing so is:
-
-1/ create a working branch for your changes in your local clone.
-
-2/ implement your changes and send that branch to your origin (the place in github you cloned - the fork you created in github)
-
 <pre>
 $ cd tvshows
 </pre>
@@ -203,3 +193,41 @@ By this command you push your changes to the origin remote and as the -u option 
 In your browser, go to your remote. Close to your branch indicator, there is a green button that allows you to "Compare, review and create pull request". Following the instructions is quite simple to send a Pull Request from your origin breaking-bad branch to the upstream master branch.
 
 Once you have created the Pull Request you depend on the owner of the upstream branch to be merged.
+
+## Addressing Review Comments
+
+Ideally, the owner of the upstream branch likes your changes and merges them. But in most of the cases, he might want you to change something. E.g. Imagine he not only likes "Breaking Bad" but "The Sopranos" too so he asks you to change that (he can do it via the Github comments)
+
+If that is the case, implement those changes in the development branch you created for doing the PR. E.g.
+
+<pre>
+$ echo "The Sopranos" >> us-shows.txt
+</pre>
+
+Add the changes to the staging environment by "git add"
+
+<pre>
+    $ git add us-shows.txt
+</pre>
+
+Commit the changes by using
+
+<pre>
+    $ git commit -m "Added The Sopranos"
+</pre>
+
+OPTIONAL: If you want to show just a single commit in your Pull Request you can squash all the pending commits in a single one by using:
+
+<pre>
+$ git rebase -i upstream/master
+</pre>
+
+This will open a text editor in which you can select some commits to be squashed (into another one). This is useful to keep a single commit for a specific change, independently of the changes that were implemented after the review.
+
+The last thing we need to do is pushing the changes so that the PR is updated
+
+<pre>
+$ git push -f
+</pre>
+
+
