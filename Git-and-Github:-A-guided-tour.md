@@ -230,4 +230,45 @@ The last thing we need to do is pushing the changes so that the PR is updated
 $ git push -f
 </pre>
 
+## Addressing Conflicts
+
+Imagine the owner of the upstream repo want to merge your changes, but it's not possible because some other changes have been applied to his repo that conflicts with yours. In that case, GitHub does not let you merge the PR automaticaly and some actions are required via the command line tool. In that case you need to follow these steps:
+
+1. Download the latest from upstream
+
+<pre
+$ git fetch upstream
+</pre>
+
+Merge it into your master branch:
+
+<pre>
+$ git merge upstream/master
+</pre>
+
+Merge upstream master into your development branch:
+
+<pre>
+$ git checkout breaking-bad
+$ git merge master
+</pre>
+
+This last command will lead to conflicts as master upstream branch was conflicting with your Pull Request.
+
+
+
+In this case there are different ways to solve the conflicts
+
+    Via the git mergetool
+
+    $ git mergetool
+
+    By solving the conflicts manually and telling git they are solved and using git add later on
+
+The last thing is just commiting and pushing:
+
+$ git commit -m "a meaningful commit message for the conflict solving"
+$ git push origin 
+
+
 
